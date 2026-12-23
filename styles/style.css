@@ -1,16 +1,193 @@
-/* Здесь вы напишете основную часть стилей страницы.
-
-Будьте внимательны! Для корректной работы скриптов на этом сайте нужно, чтобы в HTML некоторые классы были названы особым образом:
-✦ like-icon — для svg-иконки анимированного сердца
-✦ card__like-button — для кнопки Like рядом с иконкой
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ is-liked — для обозначения состояния лайкнутой иконки в виде сердца
-✦ button__text — для обозначения текстового элемента внутри кнопки
-
-*/
-
 .page {
-  min-inline-size: 320px;
-  min-block-size: 100dvb;
+  background: var(--pattern) fixed;
+  background-size: cover;
+  padding: 100px 0;
+  font: 18px/1.17 var(--text);
+  font-variation-settings: "wght" var(--normal);
+}
+.header,
+main {
+  width: clamp(min(100%, 375px), 50%, 700px);
+  margin: auto;
+}
+.header,
+.card,
+.button,
+dialog {
+  border: 2px solid;
+  background: white;
+}
+.header {
+  padding: clamp(120px, 117px + 0.8vw, 128px) 0;
+  text-align: center;
+  text-transform: uppercase;
+  font: clamp(49px, 43px + 1.5vw, 65px) / 1 var(--pixel);
+  margin-bottom: 100px;
+}
+h1 {
+  font-size: clamp(14px, 11px + 0.85vw, 23px);
+  margin-top: 20px;
+}
+main,
+.copy {
+  display: grid;
+  gap: 50px;
+  grid-template-columns: minmax(0, 1fr);
+}
+h2 {
+  font-size: 18px;
+  font-variation-settings: "wght" var(--bold);
+  padding: 4px 10px;
+}
+.art {
+  position: relative;
+  overflow: hidden;
+  border-block: 2px solid;
+}
+.art img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.art span {
+  position: absolute;
+  top: 25px;
+  right: clamp(13px, 3vw, 25px);
+  mix-blend-mode: hard-light;
+  opacity: 0.5;
+  font: 14px var(--pixel);
+  text-shadow:
+    1px 0 white,
+    -1px 0 white,
+    0 1px white,
+    0 -1px white;
+}
+@supports (text-stroke: 1px white) or (-webkit-text-stroke: 1px white) {
+  .art span {
+    text-shadow: none;
+    -webkit-text-stroke: 1px white;
+    paint-order: stroke fill;
+  }
+}
+.card:nth-child(2) img {
+  filter: grayscale(0.85);
+}
+.card:nth-child(3) img {
+  filter: saturate(3);
+}
+.card:nth-child(4) img {
+  filter: hue-rotate(35deg);
+}
+.card:nth-child(5) img {
+  filter: invert(0.8);
+}
+.card:nth-child(6) img {
+  filter: sepia(0.9);
+}
+.card:nth-child(7) img {
+  filter: blur(8px);
+}
+.card:nth-child(8) img {
+  filter: hue-rotate(100deg) contrast(0.8) brightness(0.85);
+}
+.copy {
+  padding: 25px;
+  gap: 25px;
+}
+.actions,
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.actions {
+  justify-content: end;
+  gap: 4px;
+}
+button {
+  cursor: pointer;
+  padding: 0;
+}
+.button {
+  position: relative;
+  isolation: isolate;
+  font: 14px var(--pixel);
+  min-height: 38px;
+  transition: box-shadow 0.3s ease;
+}
+.button:focus-visible {
+  outline: none;
+  box-shadow: 2px 2px black;
+}
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: black;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease-in-out;
+}
+.button:hover::before {
+  transform: scaleX(1);
+}
+.button__text,
+.button svg {
+  color: white;
+  mix-blend-mode: difference;
+}
+.card__like-button {
+  width: 130px;
+}
+.card__icon-button {
+  background: none;
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+.card__icon-button:focus-visible {
+  outline: none;
+  border-color: black;
+}
+.save {
+  justify-self: center;
+  padding: 15px 19px;
+}
+dialog {
+  width: min(357px, calc(100% - 34px));
+  padding: 30px;
+  font: 14px/1.5 var(--pixel);
+  text-transform: uppercase;
+}
+dialog[open] {
+  display: grid;
+  grid-template-columns: 39px 1fr;
+  gap: 30px 20px;
+  align-items: center;
+}
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.75);
+}
+dialog svg {
+  width: 39px;
+  height: 39px;
+}
+form {
+  grid-column: 1/-1;
+}
+form button {
+  width: 100%;
+}
+@media (width<=375px) {
+  .save {
+    flex-direction: column;
+  }
+  .save svg {
+    width: 28px;
+    height: 28px;
+  }
+  .art span {
+    right: 13px;
+  }
 }
